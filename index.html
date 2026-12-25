@@ -34,6 +34,45 @@ nav{display:flex;gap:6px}nav button{font-size:.9rem;padding:8px 4px}
 .lamps i{width:16px;height:16px;border-radius:50%;background:var(--light);box-shadow:0 0 12px var(--light)}
 [hidden]{display:none!important}
 input{width:100%;font:inherit;padding:10px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+
+:root{--bg:#2a0a5e;--card:#5b21b688;--ink:#fff;--mute:#e9d8ff;--accent:#ffd54a;--on:#32105f;--light:#ffd54a;--line:#ffd54a77}
+body{background:radial-gradient(circle at 85% 8%,#d9368b,transparent 45%),radial-gradient(circle at 10% 45%,#0ea5b7,transparent 45%),linear-gradient(160deg,#4c1d95,#1e0b4b) fixed}
+.hero{grid-template-columns:1fr minmax(0,2fr) 1fr}
+.hero>div{order:0}
+.fig{width:100%;max-width:280px;margin:auto;filter:drop-shadow(0 0 18px #ffd54a88);animation:float 5s ease-in-out infinite}
+.fig.woman{animation-delay:-2.5s}
+@media(max-width:760px){.hero{grid-template-columns:1fr 1fr}.hero>div{grid-column:1/-1;grid-row:2}.fig{grid-row:1}}
+h1{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 8px #ffd54a55}to{text-shadow:0 0 18px #ffd54a,0 0 44px #ff5fb8}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.card{backdrop-filter:blur(8px);animation:rise .6s both;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 28px #ffd54a77}
+button{transition:transform .2s,box-shadow .2s}
+button:hover{transform:scale(1.03);box-shadow:0 0 22px var(--accent)}
+textarea:focus,input:focus{box-shadow:0 0 22px #22d3c5}
+header a{transition:.2s}header a:hover{color:var(--accent);text-shadow:0 0 12px var(--accent)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 2px),radial-gradient(#ffd54a 1px,transparent 2px);background-size:140px 160px,230px 210px;background-position:20px 30px,90px 100px;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.1}to{opacity:.5}}
+@media(prefers-reduced-motion:reduce){*,body::after{animation:none!important;transition:none!important}}
+.hero{grid-template-columns:1fr}
+.hero img.art{width:100%;height:auto;border-radius:24px;border:1px solid var(--line);-webkit-mask-image:none;mask-image:none;box-shadow:0 0 40px #ff5fb866;animation:rise .8s both,halo 4s ease-in-out infinite alternate}
+.hero>div{max-width:620px;width:100%;margin:auto}
+@keyframes halo{from{box-shadow:0 0 18px #ff5fb844}to{box-shadow:0 0 48px #ffd54a77}}
+/* ألوان الرسمة */
+:root{--bg:#2b1262;--card:#3d1f7acc;--ink:#fdf1e6;--mute:#d9c4ee;--accent:#ffd38a;--on:#2b1262;--light:#ffd38a;--line:#e6a8d766}
+body{background:linear-gradient(180deg,#24105a 0%,#4a2288 35%,#7a3f9e 65%,#3a1a6e 100%) fixed}
+main{max-width:1200px}
+header{border-bottom-color:var(--line)}
+.hero img.art{border:0;border-radius:0 0 40px 40px;box-shadow:none;animation:rise .8s both;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.card{border-radius:120px 120px 20px 20px/44px 44px 20px 20px;box-shadow:inset 0 1px 0 #ffd38a55}
+button:not(.ghost){background:linear-gradient(180deg,#ffe6b5,#f5b866);border-color:#ffe6b5}
+button.ghost{border-color:#ffd38a99}
+textarea,input{background:#2b1262cc}
+h1,h2,header b{color:#ffd38a}
+@keyframes glow{from{text-shadow:0 0 8px #ffd38a55}to{text-shadow:0 0 20px #ffd38a,0 0 44px #e6a8d7}}
+@keyframes halo{from{box-shadow:none}to{box-shadow:none}}
+.fig{display:none}
 </style>
 </head>
 <body>
@@ -43,12 +82,12 @@ input{width:100%;font:inherit;padding:10px;margin-top:8px;border-radius:12px;bor
 <button id="enter" class="ghost">دخول</button></header>
 
 <div class="hero" id="home">
+<img class="art" src="art.jpg?v=2" alt="رجل وامرأة محجبة يدعوان تحت الهلال أمام مسجد">
 <div><h1>بظهر الغيب</h1>
 <p>تدعي لحد ما تعرفوش .. وحد ما يعرفكش <b style="color:var(--accent)">يدعيلك</b></p>
 <textarea id="text" maxlength="200" aria-label="طلب الدعاء" placeholder="اكتب حاجتك من غير اسم .."></textarea>
 <button id="send">أرسل دعوتك</button>
 <p class="mute" id="msg" aria-live="polite">طلبك بيظهر للناس من غير اسمك.</p></div>
-<img src="art.jpg" alt="مسجد وقت الغروب وهلال وفانوس">
 </div>
 
 <section id="login" class="card" hidden><h2>ادخل حسابك</h2>
