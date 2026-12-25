@@ -20,6 +20,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.
 
 function next(){
   current=queue.pop();
+  $("dua").value="";$("dua").hidden=!current;
   $("req").textContent=current?current.data().text:"مفيش طلبات جديدة دلوقتي.";
   ["done","skip","report"].forEach(i=>$(i).hidden=!current);
 }
@@ -32,10 +33,18 @@ async function loadQueue(){
   next();
 }
 $("done").onclick=async()=>{
-  const c=current;if(!c)return;$("done").disabled=true;
+  const c=current;if(!c)return;
+  const text=$("dua").value.replace(/\s+/g," ").trim();
+  if(/[0-9٠-٩]{7,}|http|www\.|@|\.com/i.test(text.replace(/[\s-]/g,""))){$("note").textContent="امسح الأرقام واللينكات من الدعاء.";return}
+  $("done").disabled=true;
   try{
     const b=F.writeBatch(db);
-    b.set(sub("prayed",c.id),{at:F.serverTimestamp()});
+    const mark={at:F.serverTimestamp()};
+    if(text){
+      const d=F.doc(F.collection(db,"requests",c.id,"duas"));
+      mark.dua=d.id;b.set(d,{text,createdAt:F.serverTimestamp()});
+    }
+    b.set(sub("prayed",c.id),mark);
     b.update(req(c.id),{count:F.increment(1)});
     await b.commit();$("note").textContent="ولك بمثل.";next();
   }catch(e){fail("note",e)}
@@ -57,7 +66,8 @@ async function drawMine(){
   const [mine,prayed]=await Promise.all([fetchAll("mine"),fetchAll("prayed")]);
   const box=$("list");box.textContent="";
   if(!mine.length)box.append(el("p","لسه مبعتش طلبات.","card"));
-  mine.forEach(d=>{
+  const duas=await Promise.all(mine.map(d=>F.getDocs(F.collection(db,"requests",d.id,"duas"))));
+  mine.forEach((d,i)=>{
     const r=d.data(),c=el("div","","card");
     const state=r.done?"الحمد لله، اتقضت.":r.status!=="approved"?"طلبك تحت المراجعة.":"أشخاص دعولك: "+r.count;
     c.append(el("p",r.text),el("p",state,"mute"));
@@ -66,6 +76,14 @@ async function drawMine(){
       b.onclick=()=>F.updateDoc(req(d.id),{done:true}).then(drawMine).catch(e=>fail("msg",e));
       c.append(b);
     }
+    duas[i].docs.forEach(x=>{
+      const t=x.data().text,q=el("div","","card"),h=el("button","إبلاغ وحذف","ghost");
+      h.onclick=async()=>{
+        try{await F.setDoc(F.doc(db,"reports",d.id+"_"+user.uid),{request:d.id,text:t})}catch(e){console.error(e)}
+        F.deleteDoc(x.ref).then(drawMine).catch(e=>fail("msg",e));
+      };
+      q.append(el("p",t),h);c.append(q);
+    });
     box.append(c);
   });
   prayed.filter(d=>d.data().done).forEach(d=>box.append(el("p","بشرى: طلب دعيت له اتقضى ✅ «"+d.data().text+"»","card")));
@@ -95,6 +113,7 @@ $("out").onclick=async()=>{
   if(!confirm("متأكد إنك عايز تمسح حسابك وطلباتك؟"))return;
   try{
     for(const d of (await F.getDocs(col("mine"))).docs){
+      for(const x of (await F.getDocs(F.collection(db,"requests",d.id,"duas"))).docs)await F.deleteDoc(x.ref);
       const b=F.writeBatch(db);
       if((await F.getDoc(req(d.id))).exists())b.delete(req(d.id));
       b.delete(d.ref);await b.commit();
