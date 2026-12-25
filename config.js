@@ -1,7 +1,6 @@
-// الصق هنا بيانات مشروعك من Firebase
 export default {
-  apiKey: "PUT_HERE",
-  authDomain: "PUT_HERE",
-  projectId: "PUT_HERE",
-  appId: "PUT_HERE"
+  apiKey: "AIzaSyBWXkDP_IVH8EXtg1DiHJhrD6S23MBtfWs",
+  authDomain: "bzahr-elghaib.firebaseapp.com",
+  projectId: "bzahr-elghaib",
+  appId: "1:370186251710:web:36304927a428c80ca65def"
 };
