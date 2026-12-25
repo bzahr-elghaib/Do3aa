@@ -89,7 +89,7 @@ $("send").onclick=async()=>{
 const mail=fn=>()=>fn(auth,$("email").value,$("pass").value).catch(()=>$("lmsg").textContent="راجع الإيميل وكلمة السر.");
 $("signin").onclick=mail(A.signInWithEmailAndPassword);
 $("signup").onclick=mail(A.createUserWithEmailAndPassword);
-$("google").onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>fail("lmsg",e));
+$("google").onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>{console.error(e);$("lmsg").textContent="الدخول ماكملش. كود الخطأ: "+(e.code||e.message)});
 $("enter").onclick=()=>{if(user)A.signOut(auth);else{$("login").hidden=false;$("login").scrollIntoView()}};
 $("out").onclick=async()=>{
   if(!confirm("متأكد إنك عايز تمسح حسابك وطلباتك؟"))return;
