@@ -1,4 +1,23 @@
 import config from "./config.js";
+// فتح المتصفح الخارجي لو الموقع مفتوح من فيسبوك أو ماسنجر
+const ua=navigator.userAgent;
+if(/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(ua)){
+  const bare=location.host+location.pathname, android=/Android/i.test(ua);
+  const url=android
+    ? "intent://"+bare+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end"
+    : "x-safari-https://"+bare;
+  const box=document.createElement("div");box.className="card";
+  const p=document.createElement("p");
+  p.textContent="عشان تدخل بجوجل افتح الموقع في المتصفح. لو الزرار ماشتغلش، دوس على ⋯ واختار الفتح في المتصفح. أو سجّل هنا بالإيميل.";
+  const go=document.createElement("button");go.textContent=android?"افتح في Chrome":"افتح في Safari";
+  go.onclick=()=>{location.href=url};
+  box.append(p,go);document.querySelector("main").prepend(box);
+  document.getElementById("google").hidden=true;
+  // التحويل التلقائي: أندرويد بس ومرة واحدة
+  let tried=false;
+  try{tried=sessionStorage.getItem("ext");sessionStorage.setItem("ext","1")}catch(e){}
+  if(android&&!tried)location.href=url;
+}
 const V="https://www.gstatic.com/firebasejs/10.12.2/";
 const {initializeApp}=await import(V+"firebase-app.js");
 const A=await import(V+"firebase-auth.js");
