@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بظهر الغيب</title>
+<meta name="claude:search" content="نموذج تجريبي لصفحة عربية يطلب فيها الناس الدعاء دون ذكر أسمائهم ويدعون لغيرهم. فيها تسجيل دخول تجريبي، ودعاء للآخرين، وطلب دعوة، ومتابعة الدعوات المستلمة.">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#24123f;--card:#3b2260b3;--ink:#fff3e0;--mute:#cdbbe0;--accent:#f4c56a;--on:#2b1450;--light:#f4c56a;--line:#f4c56a55}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 10%,#4a2a72,var(--bg) 60%) var(--bg);color:var(--ink);font:17px/1.8 Tajawal,Tahoma,sans-serif}
+main{max-width:1100px;margin:auto;padding:0 16px 24px}
+h1,h2{font-family:"Reem Kufi",Tahoma,sans-serif;margin:0 0 8px;color:var(--accent)}
+h1{font-size:clamp(3rem,9vw,5.5rem);line-height:1.5}h2{font-size:1.35rem}
+p{margin:0 0 12px}.mute{color:var(--mute);font-size:.92rem}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+header b{font:600 1.5rem "Reem Kufi",sans-serif;color:var(--accent)}
+header a{color:var(--ink);text-decoration:none;margin:0 8px;font-size:.95rem}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;align-items:center;text-align:center;padding:16px 0}
+.hero img{width:100%;border-radius:24px;-webkit-mask-image:radial-gradient(closest-side,#000 75%,transparent);mask-image:radial-gradient(closest-side,#000 75%,transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+button{font:700 1rem Tajawal,Tahoma,sans-serif;border:2px solid var(--accent);border-radius:14px;padding:10px 16px;background:var(--accent);color:var(--on);width:100%;margin-top:8px;cursor:pointer}
+button.ghost{background:none;color:var(--ink)}
+header button{width:auto;margin:0;border-radius:30px;padding:6px 22px}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+textarea{width:100%;min-height:84px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px}
+textarea::placeholder{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;text-align:center}
+.steps .card{margin:0}.steps span{font-size:2rem;display:block}
+#app{max-width:520px;margin:auto}
+nav{display:flex;gap:6px}nav button{font-size:.9rem;padding:8px 4px}
+.lamps{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.lamps i{width:16px;height:16px;border-radius:50%;background:var(--light);box-shadow:0 0 12px var(--light)}
+[hidden]{display:none!important}
+input{width:100%;font:inherit;padding:10px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<header><b>بظهر الغيب</b>
+<div><a href="#home">الرئيسية</a><a href="#about">عن الموقع</a><a href="#how">كيف يعمل؟</a><a href="#faq">الأسئلة الشائعة</a></div>
+<button id="enter" class="ghost">دخول</button></header>
+
+<div class="hero" id="home">
+<div><h1>بظهر الغيب</h1>
+<p>تدعي لحد ما تعرفوش .. وحد ما يعرفكش <b style="color:var(--accent)">يدعيلك</b></p>
+<textarea id="text" maxlength="200" aria-label="طلب الدعاء" placeholder="اكتب حاجتك من غير اسم .."></textarea>
+<button id="send">أرسل دعوتك</button>
+<p class="mute" id="msg" aria-live="polite">طلبك بيظهر للناس بعد المراجعة.</p></div>
+<img src="art.jpg" alt="مسجد وقت الغروب وهلال وفانوس">
+</div>
+
+<section id="login" class="card" hidden><h2>ادخل حسابك</h2>
+<button id="google">الدخول بحساب جوجل</button>
+<p><input id="email" type="email" placeholder="الإيميل" aria-label="الإيميل"><input id="pass" type="password" placeholder="كلمة السر (6 حروف على الأقل)" aria-label="كلمة السر"></p>
+<button id="signin" class="ghost">دخول</button><button id="signup" class="ghost">حساب جديد</button>
+<p class="mute" id="lmsg" aria-live="polite"></p></section>
+<div id="app" hidden>
+<nav><button data-v="pray">ادعي لغيرك</button><button data-v="mine" class="ghost">دعواتي</button></nav>
+
+<section id="pray" class="card">
+<h2>حد محتاج دعوتك</h2>
+<p id="req" aria-live="polite"></p>
+<button id="done">دعيت له</button>
+<button id="skip" class="ghost">طلب تاني</button>
+<button id="report" class="ghost">إبلاغ عن الطلب</button>
+<p class="mute" id="note" aria-live="polite"></p>
+</section>
+
+<section id="mine" hidden>
+<div id="list"></div>
+<button id="out" class="ghost">امسح حسابي</button>
+</section>
+</div>
+
+<div class="steps" id="how">
+<div class="card"><span>🤲</span><b>من غير ما تستنى ..</b><br>تظهرلك حاجة حد تاني تدعيله</div>
+<div class="card"><span>🔔</span><b>لما حد يدعيلك</b><br>تلاقي في صفحتك عدد اللي دعولك</div>
+<div class="card"><span>✅</span><b>لما ربنا يفرّجها</b><br>تدوس «اتقضت»</div>
+<div class="card"><span>👥</span><b>واللي دعولك</b><br>يوصلهم الخبر</div>
+</div>
+<section class="card" id="about"><h2>عن الموقع</h2><p>مكان تطلب فيه الدعاء وتدعي لغيرك من غير ما حد يعرف مين.</p></section>
+<section class="card" id="faq"><h2>الأسئلة الشائعة</h2><p><b>حد هيشوف اسمي أو إيميلي؟</b><br>لا، الناس بتشوف الطلب بس.</p><p><b>بتحتفظوا بإيه؟</b><br>إيميلك للدخول، وطلباتك. لما تمسح حسابك بيتمسحوا، وبيفضل سجل بأرقام الطلبات اللي دعيت لها من غير اسم.</p></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

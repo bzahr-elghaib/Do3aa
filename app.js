@@ -1,0 +1,108 @@
+import config from "./config.js";
+const V="https://www.gstatic.com/firebasejs/10.12.2/";
+const {initializeApp}=await import(V+"firebase-app.js");
+const A=await import(V+"firebase-auth.js");
+const F=await import(V+"firebase-firestore.js");
+const app=initializeApp(config), auth=A.getAuth(app), db=F.getFirestore(app);
+const $=id=>document.getElementById(id);
+let user=null, queue=[], current=null;
+const req=id=>F.doc(db,"requests",id);
+const sub=(name,id)=>F.doc(db,"users",user.uid,name,id);
+const col=name=>F.collection(db,"users",user.uid,name);
+const fail=(el,e)=>{console.error(e);$(el).textContent="حصلت مشكلة، جرّب تاني."};
+
+function show(v){
+  ["pray","mine"].forEach(x=>$(x).hidden=x!==v);
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("ghost",b.dataset.v!==v));
+  if(v==="mine")drawMine().catch(e=>fail("msg",e));
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+function next(){
+  current=queue.pop();
+  $("req").textContent=current?current.data().text:"مفيش طلبات جديدة دلوقتي.";
+  ["done","skip","report"].forEach(i=>$(i).hidden=!current);
+}
+async function loadQueue(){
+  const [all,mine,prayed]=await Promise.all([
+    F.getDocs(F.query(F.collection(db,"requests"),F.where("status","==","approved"),F.where("done","==",false),F.limit(100))),
+    F.getDocs(col("mine")),F.getDocs(col("prayed"))]);
+  const skip=new Set([...mine.docs,...prayed.docs].map(d=>d.id));
+  queue=all.docs.filter(d=>!skip.has(d.id)).sort(()=>Math.random()-.5);
+  next();
+}
+$("done").onclick=async()=>{
+  const c=current;if(!c)return;$("done").disabled=true;
+  try{
+    const b=F.writeBatch(db);
+    b.set(sub("prayed",c.id),{at:F.serverTimestamp()});
+    b.update(req(c.id),{count:F.increment(1)});
+    await b.commit();$("note").textContent="ولك بمثل.";next();
+  }catch(e){fail("note",e)}
+  $("done").disabled=false;
+};
+$("skip").onclick=next;
+$("report").onclick=async()=>{
+  try{await F.setDoc(F.doc(db,"reports",current.id+"_"+user.uid),{request:current.id});$("note").textContent="وصل البلاغ.";next()}
+  catch(e){fail("note",e)}
+};
+
+async function fetchAll(name){
+  const ids=(await F.getDocs(col(name))).docs.map(d=>d.id);
+  const res=await Promise.allSettled(ids.map(i=>F.getDoc(req(i))));
+  return res.filter(r=>r.status==="fulfilled"&&r.value.exists()).map(r=>r.value);
+}
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+async function drawMine(){
+  const [mine,prayed]=await Promise.all([fetchAll("mine"),fetchAll("prayed")]);
+  const box=$("list");box.textContent="";
+  if(!mine.length)box.append(el("p","لسه مبعتش طلبات.","card"));
+  mine.forEach(d=>{
+    const r=d.data(),c=el("div","","card");
+    const state=r.done?"الحمد لله، اتقضت.":r.status!=="approved"?"طلبك تحت المراجعة.":"أشخاص دعولك: "+r.count;
+    c.append(el("p",r.text),el("p",state,"mute"));
+    if(!r.done&&r.status==="approved"){
+      const b=el("button","اتقضت");
+      b.onclick=()=>F.updateDoc(req(d.id),{done:true}).then(drawMine).catch(e=>fail("msg",e));
+      c.append(b);
+    }
+    box.append(c);
+  });
+  prayed.filter(d=>d.data().done).forEach(d=>box.append(el("p","بشرى: طلب دعيت له اتقضى ✅ «"+d.data().text+"»","card")));
+}
+
+$("send").onclick=async()=>{
+  const text=$("text").value.trim();
+  if(!user){$("login").hidden=false;$("lmsg").textContent="ادخل الأول وبعدين ابعت.";$("login").scrollIntoView();return}
+  if(!text){$("msg").textContent="اكتب طلبك الأول.";return}
+  if(/[0-9٠-٩]{7,}/.test(text.replace(/[\s-]/g,""))){$("msg").textContent="امسح الرقم من الطلب.";return}
+  $("send").disabled=true;
+  try{
+    const r=F.doc(F.collection(db,"requests")),b=F.writeBatch(db);
+    b.set(r,{text,status:"pending",count:0,done:false,createdAt:F.serverTimestamp()});
+    b.set(sub("mine",r.id),{at:F.serverTimestamp()});
+    await b.commit();$("text").value="";$("msg").textContent="وصل طلبك، وهيظهر بعد المراجعة.";$("app").hidden=false;show("mine");
+  }catch(e){fail("msg",e)}
+  $("send").disabled=false;
+};
+
+const mail=fn=>()=>fn(auth,$("email").value,$("pass").value).catch(()=>$("lmsg").textContent="راجع الإيميل وكلمة السر.");
+$("signin").onclick=mail(A.signInWithEmailAndPassword);
+$("signup").onclick=mail(A.createUserWithEmailAndPassword);
+$("google").onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>fail("lmsg",e));
+$("enter").onclick=()=>{if(user)A.signOut(auth);else{$("login").hidden=false;$("login").scrollIntoView()}};
+$("out").onclick=async()=>{
+  if(!confirm("متأكد إنك عايز تمسح حسابك وطلباتك؟"))return;
+  try{
+    for(const d of (await F.getDocs(col("mine"))).docs){
+      const b=F.writeBatch(db);
+      if((await F.getDoc(req(d.id))).exists())b.delete(req(d.id));
+      b.delete(d.ref);await b.commit();
+    }
+    await A.deleteUser(user);
+  }catch(e){alert("اخرج وادخل تاني وبعدين امسح الحساب.")}
+};
+A.onAuthStateChanged(auth,u=>{
+  user=u;$("enter").textContent=u?"خروج":"دخول";$("login").hidden=true;$("app").hidden=!u;
+  if(u){show("pray");loadQueue().catch(e=>fail("note",e))}
+});
