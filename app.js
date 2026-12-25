@@ -93,13 +93,13 @@ $("send").onclick=async()=>{
   const text=$("text").value.trim();
   if(!user){$("login").hidden=false;$("lmsg").textContent="ادخل الأول وبعدين ابعت.";$("login").scrollIntoView();return}
   if(!text){$("msg").textContent="اكتب طلبك الأول.";return}
-  if(/[0-9٠-٩]{7,}/.test(text.replace(/[\s-]/g,""))){$("msg").textContent="امسح الرقم من الطلب.";return}
+  if(/[0-9٠-٩]{7,}|http|www\.|@|\.com/i.test(text.replace(/[\s-]/g,""))){$("msg").textContent="امسح الأرقام واللينكات من الطلب.";return}
   $("send").disabled=true;
   try{
     const r=F.doc(F.collection(db,"requests")),b=F.writeBatch(db);
-    b.set(r,{text,status:"pending",count:0,done:false,createdAt:F.serverTimestamp()});
+    b.set(r,{text,status:"approved",count:0,done:false,createdAt:F.serverTimestamp()});
     b.set(sub("mine",r.id),{at:F.serverTimestamp()});
-    await b.commit();$("text").value="";$("msg").textContent="وصل طلبك، وهيظهر بعد المراجعة.";$("app").hidden=false;show("mine");
+    await b.commit();$("text").value="";$("msg").textContent="وصل طلبك، وبقى ظاهر للناس.";$("app").hidden=false;show("mine");
   }catch(e){fail("msg",e)}
   $("send").disabled=false;
 };
