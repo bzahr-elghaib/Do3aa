@@ -6,6 +6,7 @@
 <title>بظهر الغيب</title>
 <meta name="claude:search" content="نموذج تجريبي لصفحة عربية يطلب فيها الناس الدعاء دون ذكر أسمائهم ويدعون لغيرهم. فيها تسجيل دخول تجريبي، ودعاء للآخرين، وطلب دعوة، ومتابعة الدعوات المستلمة.">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#24123f;--card:#3b2260b3;--ink:#fff3e0;--mute:#cdbbe0;--accent:#f4c56a;--on:#2b1450;--light:#f4c56a;--line:#f4c56a55}
 *{box-sizing:border-box}
@@ -77,6 +78,24 @@ dialog{width:min(90vw,400px);text-align:center;background:#3d1f7a;color:var(--in
 dialog::backdrop{background:#10052bcc}
 #close{display:block;width:auto;margin:0 auto 12px 0;padding:2px 12px}
 #yt{display:flex;justify-content:center;min-height:48px;zoom:1.4}
+/* استايل مودرن */
+:root{--bg:#0b0820;--card:#17113acc;--ink:#fff;--mute:#b9b3d9;--accent:#e65cff;--on:#fff;--light:#ffd38a;--line:#8b5cf644;--grad:linear-gradient(100deg,#ff4fc3,#9b4dff 55%,#3b6bff);--ease:cubic-bezier(.22,1,.36,1)}
+body{background:radial-gradient(ellipse at 85% 0,#6d1fb855,transparent 50%),radial-gradient(ellipse at 0 55%,#2540c855,transparent 50%),#0b0820 fixed}
+h1,h2,header b,body,button,textarea,input{font-family:Cairo,Tajawal,Tahoma,sans-serif}
+h1,h2,header b{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:none;filter:drop-shadow(0 0 4px #9b4dff66)}to{text-shadow:none;filter:drop-shadow(0 0 18px #e65cffaa)}}
+.card{border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#1d1548dd,#110c2edd);box-shadow:none;animation:rise .7s var(--ease) backwards;transition:transform .6s var(--ease),box-shadow .6s var(--ease),border-color .6s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:#e65cffaa;box-shadow:0 14px 40px -10px #9b4dff88}
+button{transition:transform .45s var(--ease),box-shadow .45s var(--ease),filter .45s var(--ease),border-color .45s var(--ease)}
+button:not(.ghost){background:var(--grad);border:0;border-radius:40px;padding:12px 18px}
+button.ghost{border:1px solid #8b5cf6aa;border-radius:40px}
+button:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 8px 26px -6px #e65cffaa}
+textarea,input{background:#120d30;border-color:var(--line);transition:box-shadow .4s var(--ease),border-color .4s var(--ease)}
+textarea:focus,input:focus{border-color:#e65cff;box-shadow:0 0 0 4px #9b4dff44}
+dialog{background:#17113a;border-color:var(--line);box-shadow:0 20px 60px #9b4dff66}
+.steps span{filter:drop-shadow(0 0 10px #e65cff)}
+body::after{opacity:.2}
 </style>
 </head>
 <body>
