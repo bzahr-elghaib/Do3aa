@@ -73,6 +73,10 @@ h1,h2,header b{color:#ffd38a}
 @keyframes glow{from{text-shadow:0 0 8px #ffd38a55}to{text-shadow:0 0 20px #ffd38a,0 0 44px #e6a8d7}}
 @keyframes halo{from{box-shadow:none}to{box-shadow:none}}
 .fig{display:none}
+dialog{width:min(90vw,400px);text-align:center;background:#3d1f7a;color:var(--ink);border:1px solid var(--accent);border-radius:24px;padding:20px;box-shadow:0 0 40px #ffd38a77}
+dialog::backdrop{background:#10052bcc}
+#close{display:block;width:auto;margin:0 auto 12px 0;padding:2px 12px}
+#yt{display:flex;justify-content:center;min-height:48px;zoom:1.4}
 </style>
 </head>
 <body>
@@ -123,6 +127,11 @@ h1,h2,header b{color:#ffd38a}
 <section class="card" id="about"><h2>عن الموقع</h2><p>مكان تطلب فيه الدعاء وتدعي لغيرك من غير ما حد يعرف مين.</p></section>
 <section class="card" id="faq"><h2>الأسئلة الشائعة</h2><p><b>حد هيشوف اسمي أو إيميلي؟</b><br>لا، الناس بتشوف الطلب بس.</p><p><b>بتحتفظوا بإيه؟</b><br>إيميلك للدخول، وطلباتك. لما تمسح حسابك بيتمسحوا، وبيفضل سجل بأرقام الطلبات اللي دعيت لها من غير اسم.</p></section>
 </main>
+<dialog id="subs" aria-label="دعم قناة اليوتيوب">
+<button id="close" aria-label="إغلاق">✕</button>
+<p>لو عجبتك فكرة الموقع وحابب تدعمني، أتمنى تشرفني بالاشتراك في قناتي على اليوتيوب ❤️</p>
+<div id="yt"></div>
+</dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>

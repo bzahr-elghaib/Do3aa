@@ -140,7 +140,20 @@ $("out").onclick=async()=>{
     await A.deleteUser(user);
   }catch(e){alert("اخرج وادخل تاني وبعدين امسح الحساب.")}
 };
+// ضع هنا معرّف قناتك (يبدأ بـ UC)
+const CHANNEL_ID="UCQdOgWJh1zJ6MInTDcw0Stg";
+function popup(u){
+  if(CHANNEL_ID==="PUT_HERE"||!u.providerData.some(p=>p.providerId==="google.com"))return;
+  try{if(localStorage.getItem("subs"))return;localStorage.setItem("subs","1")}catch(e){}
+  const d=document.createElement("div");
+  d.className="g-ytsubscribe";d.dataset.channelid=CHANNEL_ID;d.dataset.layout="default";d.dataset.count="hidden";
+  $("yt").replaceChildren(d);$("subs").showModal();
+  if(window.gapi?.ytsubscribe)window.gapi.ytsubscribe.go($("yt"));
+  else{const s=document.createElement("script");s.src="https://apis.google.com/js/platform.js";document.head.append(s)}
+}
+$("close").onclick=()=>$("subs").close();
 A.onAuthStateChanged(auth,u=>{
+  if(u)popup(u);
   user=u;$("enter").textContent=u?"خروج":"دخول";$("login").hidden=true;$("app").hidden=!u;
   if(u){show("pray");loadQueue().catch(e=>fail("note",e))}
 });
