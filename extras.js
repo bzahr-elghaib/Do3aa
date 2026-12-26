@@ -10,12 +10,12 @@ $("hij").textContent=fmt("islamic-umalqura",long).format(today);
 
 // العد التنازلي لرمضان
 if(part(today,"month")===9){
-  $("days").textContent=part(today,"day").toLocaleString("ar-EG");
+  $("days").textContent=part(today,"day");
   $("dlabel").textContent="رمضان كريم، النهارده يوم في الشهر المبارك";
 }else{
   const d=new Date(today);let n=0;
   while(part(d,"month")!==9&&n<400){d.setDate(d.getDate()+1);n++}
-  $("days").textContent=n.toLocaleString("ar-EG");
+  $("days").textContent=n;
   $("dlabel").textContent="يوم فاضل على رمضان المبارك (تقريباً، حسب رؤية الهلال)";
 }
 
